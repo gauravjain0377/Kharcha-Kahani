@@ -1,8 +1,10 @@
 import { portrait } from './portraits.js';
 import { trackOf, mouthAt, lips } from './lips.js';
+import { actor, stage } from './actors.js';
 const $ = id => document.getElementById(id);
 const money = paise => '₹' + Math.round(paise / 100).toLocaleString('en-IN');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const CREDIT = 'Every voice and face is AI-generated. The family is invented.';
 let config, episode, original, pending = [];
 
 async function api(url, options) {
@@ -25,7 +27,7 @@ const clip = n => {
   if (!clips.has(key)) clips.set(key, api(`/api/voice/${key}`).then(r => r.blob()).then(b => URL.createObjectURL(b)).catch(e => { clips.delete(key); throw e; }));
   return clips.get(key);
 };
-const prefetch = n => { for (let i = n; i < n + 4; i++) clip(i)?.catch(() => {}); };
+const prefetch = n => { for (let i = n; i < n + 4; i++) { clip(i)?.catch(() => {}); if (episode?.lines[i]) actor(episode.lines[i].role); } };
 
 // The sting that follows every revelation: a drum hit under a tense chord.
 function sting() {
@@ -42,26 +44,32 @@ function sting() {
   }
   return 1050;
 }
-// Moves the mouth and head with the clip that is playing. No track means the clip could not be read, so the mouth stays still.
-let frame;
+// Puts someone on screen: the photographed actor when there is one, otherwise the drawn face.
+let frame, draw = null, asked = 0;
+async function face(role, emotion) {
+  const mine = ++asked, who = await actor(role), box = $('portrait'); if (mine !== asked) return; // someone else was called since
+  box.classList.toggle('photo', !!who);
+  if (!who) { draw = null; box.innerHTML = portrait(role, emotion); return; }
+  const canvas = document.createElement('canvas'); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `${role}, ${emotion}`); canvas.className = emotion;
+  draw = stage(canvas, who, emotion); draw(); box.replaceChildren(canvas);
+}
+// Moves the mouth with the clip that is playing. No track means the clip could not be read, so the mouth stays still.
 function talk(track, emotion) {
-  cancelAnimationFrame(frame); const box = $('portrait');
-  const shapes = [box.querySelector('#lips path'), box.querySelector('.lip')];
-  if (!track || !shapes[1]) return;
+  cancelAnimationFrame(frame); if (!track) return;
+  const box = $('portrait'), shapes = [box.querySelector('#lips path'), box.querySelector('.lip')];
   $('screen').classList.add('talking');
   (function next() {
-    const m = mouthAt(track, audio.currentTime), d = lips(m, emotion);
-    for (const p of shapes) p.setAttribute('d', d);
-    if (!calm.matches) box.style.setProperty('--nod', m.open.toFixed(2));
+    const m = mouthAt(track, audio.currentTime);
+    if (draw) draw(m);
+    else { const d = lips(m, emotion); for (const p of shapes) p?.setAttribute('d', d); if (!calm.matches) box.style.setProperty('--nod', m.open.toFixed(2)); }
     frame = requestAnimationFrame(next);
   })();
 }
-function hush() { cancelAnimationFrame(frame); $('screen').classList.remove('talking'); $('portrait').style.removeProperty('--nod'); }
+function hush() { cancelAnimationFrame(frame); draw?.(); $('screen').classList.remove('talking'); $('portrait').style.removeProperty('--nod'); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-function show(n) {
-  const l = episode.lines[n];
-  $('portrait').innerHTML = portrait(l.role, l.emotion);
+async function show(n) {
+  const l = episode.lines[n]; await face(l.role, l.emotion);
   $('titlecard').hidden = true; $('lower').hidden = false;
   $('who').textContent = episode.cast[l.role].name;
   $('whoEn').textContent = l.role === 'narrator' ? 'Narrator' : config.categories[l.role];
@@ -79,7 +87,7 @@ async function play(from = 0) {
     for (let n = from; n < episode.lines.length; n++) {
       prefetch(n);
       const url = await clip(n), track = await trackOf(url).catch(() => null); if (me !== run) return;
-      line = n; show(n); say('tvNote', 'Every voice is AI-generated.');
+      line = n; await show(n); if (me !== run) return; say('tvNote', CREDIT);
       const l = episode.lines[n];
       if (l.emotion === 'shout' || (l.emotion === 'angry' && n)) { if (!calm.matches) $('screen').classList.add('zoom'); await wait(sting() * .72); if (me !== run) return; }
       if (l.emotion === 'whisper') $('screen').classList.add('hush');
@@ -94,12 +102,12 @@ function pause() { run++; audio.pause(); setPlaying(false); }
 function card(label = 'Play episode') {
   $('titlecard').hidden = false; $('lower').hidden = true; $('sub').textContent = '';
   $('epTitle').textContent = episode.title; $('epTitle').lang = episode.language; $('bigPlay').textContent = label;
-  const lead = episode.lines.find(l => l.emotion === 'fear') || episode.lines[1]; $('portrait').innerHTML = portrait(lead.role, lead.emotion);
+  const lead = episode.lines.find(l => l.emotion === 'fear') || episode.lines[1]; face(lead.role, lead.emotion);
   $('screen').classList.remove('zoom', 'hush'); hush();
 }
 function load(e, label) {
   pause(); episode = e; line = -1; $('fill').style.width = 0; $('epLabel').textContent = label; card(); setPlaying(false);
-  $('dub').value = e.language; $('save').href = `/api/episode/${e.id}/audio`; say('tvNote', 'Every voice is AI-generated.');
+  $('dub').value = e.language; $('save').href = `/api/episode/${e.id}/audio`; say('tvNote', CREDIT);
 }
 $('bigPlay').onclick = () => play(0);
 $('toggle').onclick = () => { if (!episode) return; playing ? pause() : play(Math.max(0, line)); };
@@ -226,6 +234,6 @@ try {
   for (const [id, l] of Object.entries(config.languages)) for (const s of ['lang', 'dub']) $(s).add(new Option(id === 'en-IN' ? 'English' : `${l.native} (${l.name})`, id));
   showVow();
   if (config.samples.length) { original = await get('/api/episode/sample-1'); load(original, 'Sample episode'); after(original, true); $('samples').hidden = config.samples.length < 2; }
-  else { $('epLabel').textContent = 'Kharcha Kahani'; $('epTitle').textContent = 'Your episode goes here'; $('bigPlay').hidden = true; $('portrait').innerHTML = portrait('food', 'fear'); }
+  else { $('epLabel').textContent = 'Kharcha Kahani'; $('epTitle').textContent = 'Your episode goes here'; $('bigPlay').hidden = true; face('food', 'fear'); }
   if (!config.live) say('upStatus', 'New episodes are off right now. The sample episodes still play.', true);
 } catch (e) { $('epTitle').textContent = 'No signal'; say('tvNote', e.message, true); }

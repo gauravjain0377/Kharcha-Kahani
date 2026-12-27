@@ -23,3 +23,14 @@ test('the mouth is shut before and after the clip, and always draws a valid shap
   assert.equal(mouthAt(t, 9).open, 0); assert.equal(mouthAt(t, -1).open, 0);
   for (const e of ['shout', 'whisper', 'sad', undefined]) assert.doesNotMatch(lips({ open: 1, wide: 1 }, e), /NaN|undefined/);
 });
+
+test('photographed mouths step from shut to wide open without a gap', async () => {
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({}) });
+  const { shapeFor, actor } = await import('../public/actors.js');
+  assert.deepEqual(shapeFor(0, false), { from: -1, to: 0, mix: 0 });
+  for (const round of [true, false]) {
+    assert.equal(shapeFor(5, round).to, 4); assert.equal(shapeFor(5, round).mix, 1);
+    for (let o = 0; o <= 1; o += .01) { const s = shapeFor(o, round); assert.ok(s.mix >= 0 && s.mix <= 1); }
+  }
+  assert.equal(await actor('constructor'), null);
+});

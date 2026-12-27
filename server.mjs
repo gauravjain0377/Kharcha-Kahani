@@ -10,7 +10,7 @@ import { audioKey, getAudio, getEpisode, newId, path, putAudio, putEpisode } fro
 import { allow, inTurn, spendCharacters } from './lib/limits.mjs';
 
 const PUBLIC = path('public'), SAMPLES = path('samples');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.csv': 'text/csv; charset=utf-8', '.png': 'image/png', '.pdf': 'application/pdf' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.csv': 'text/csv; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.pdf': 'application/pdf' };
 const FILES = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png' };
 const expressive = () => process.env.TTS_EXPRESSIVE === '1';
 
