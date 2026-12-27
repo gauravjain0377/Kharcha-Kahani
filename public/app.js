@@ -1,4 +1,5 @@
 import { portrait } from './portraits.js';
+import { trackOf, mouthAt, lips } from './lips.js';
 const $ = id => document.getElementById(id);
 const money = paise => '₹' + Math.round(paise / 100).toLocaleString('en-IN');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,6 +42,21 @@ function sting() {
   }
   return 1050;
 }
+// Moves the mouth and head with the clip that is playing. No track means the clip could not be read, so the mouth stays still.
+let frame;
+function talk(track, emotion) {
+  cancelAnimationFrame(frame); const box = $('portrait');
+  const shapes = [box.querySelector('#lips path'), box.querySelector('.lip')];
+  if (!track || !shapes[1]) return;
+  $('screen').classList.add('talking');
+  (function next() {
+    const m = mouthAt(track, audio.currentTime), d = lips(m, emotion);
+    for (const p of shapes) p.setAttribute('d', d);
+    if (!calm.matches) box.style.setProperty('--nod', m.open.toFixed(2));
+    frame = requestAnimationFrame(next);
+  })();
+}
+function hush() { cancelAnimationFrame(frame); $('screen').classList.remove('talking'); $('portrait').style.removeProperty('--nod'); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 function show(n) {
@@ -54,7 +70,7 @@ function show(n) {
   $('fill').style.width = `${(n + 1) / episode.lines.length * 100}%`;
   $('bar').setAttribute('aria-valuenow', Math.round((n + 1) / episode.lines.length * 100));
 }
-function setPlaying(on) { playing = on; $('toggle').textContent = on ? 'Pause' : line > 0 && line < episode?.lines.length ? 'Continue' : 'Play'; if (!on) $('screen').classList.remove('talking'); }
+function setPlaying(on) { playing = on; $('toggle').textContent = on ? 'Pause' : line > 0 && line < episode?.lines.length ? 'Continue' : 'Play'; if (!on) hush(); }
 
 async function play(from = 0) {
   const me = ++run; sound ??= new AudioContext(); sound.resume();
@@ -62,14 +78,14 @@ async function play(from = 0) {
   try {
     for (let n = from; n < episode.lines.length; n++) {
       prefetch(n);
-      const url = await clip(n); if (me !== run) return;
+      const url = await clip(n), track = await trackOf(url).catch(() => null); if (me !== run) return;
       line = n; show(n); say('tvNote', 'Every voice is AI-generated.');
       const l = episode.lines[n];
       if (l.emotion === 'shout' || (l.emotion === 'angry' && n)) { if (!calm.matches) $('screen').classList.add('zoom'); await wait(sting() * .72); if (me !== run) return; }
       if (l.emotion === 'whisper') $('screen').classList.add('hush');
-      audio.src = url; $('screen').classList.add('talking');
-      await audio.play(); await new Promise((ok, no) => { audio.onended = ok; audio.onerror = () => no(new Error('That clip would not play.')); });
-      $('screen').classList.remove('talking'); await wait(260); if (me !== run) return;
+      audio.src = url; await audio.play(); if (me !== run) return audio.pause(); talk(track, l.emotion);
+      await new Promise((ok, no) => { audio.onended = ok; audio.onerror = () => no(new Error('That clip would not play.')); });
+      hush(); await wait(260); if (me !== run) return;
     }
     line = -1; setPlaying(false); card('Play again'); $('truth').hidden || $('truth').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
   } catch (e) { if (me === run) { setPlaying(false); say('tvNote', e.message, true); } }
@@ -79,7 +95,7 @@ function card(label = 'Play episode') {
   $('titlecard').hidden = false; $('lower').hidden = true; $('sub').textContent = '';
   $('epTitle').textContent = episode.title; $('epTitle').lang = episode.language; $('bigPlay').textContent = label;
   const lead = episode.lines.find(l => l.emotion === 'fear') || episode.lines[1]; $('portrait').innerHTML = portrait(lead.role, lead.emotion);
-  $('screen').classList.remove('zoom', 'hush', 'talking');
+  $('screen').classList.remove('zoom', 'hush'); hush();
 }
 function load(e, label) {
   pause(); episode = e; line = -1; $('fill').style.width = 0; $('epLabel').textContent = label; card(); setPlaying(false);

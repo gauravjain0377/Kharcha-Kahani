@@ -49,7 +49,7 @@ export function portrait(role, emotion = 'neutral') {
   const eye = (x, side) => {
     const g = [el('ellipse', { cx: x, cy: 118, rx: 10, ry: (7.5 * open).toFixed(1), fill: '#fff' }), el('circle', { cx: x, cy: 118, r: Math.min(5, 5.4 * open).toFixed(1), fill: INK })];
     if (p.woman) g.push(el('path', { d: `M${x - 11} ${118 - 5 * open}q11-${7 * open} 22 0`, fill: 'none', stroke: INK, 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
-    return g.join('') + el('path', { d: `M${x - 12} 100q12-7 24 0`, fill: 'none', stroke: p.old || p.beard ? '#8d8391' : INK, 'stroke-width': 5, 'stroke-linecap': 'round', transform: `translate(0 ${lift}) rotate(${side * tilt} ${x} 100)` });
+    return `<g class="eye">${g.join('')}</g>` + el('path', { d: `M${x - 12} 100q12-7 24 0`, fill: 'none', stroke: p.old || p.beard ? '#8d8391' : INK, 'stroke-width': 5, 'stroke-linecap': 'round', transform: `translate(0 ${lift}) rotate(${side * tilt} ${x} 100)` });
   };
   s.push(p.shades ? el('path', { d: 'M62 108h34l-3 18q-14 8-28 0zM104 108h34l-3 18q-14 8-28 0zM96 111h8', fill: INK, stroke: INK, 'stroke-width': 3 }) : eye(80, 1) + eye(120, -1));
   if (p.shades) s.push(...[[79, 1], [121, -1]].map(([x, side]) => el('path', { d: `M${x - 12} 98q12-7 24 0`, fill: 'none', stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round', transform: `translate(0 ${lift}) rotate(${side * tilt} ${x} 98)` })));
@@ -59,6 +59,8 @@ export function portrait(role, emotion = 'neutral') {
   if (p.ear) s.push(el('circle', { cx: 51, cy: 142, r: 7, fill: '#ffc83d' }), el('circle', { cx: 149, cy: 142, r: 7, fill: '#ffc83d' }));
   const openMouth = /z$/.test(mouth);
   s.push(`<g class="mouth">${el('path', { d: mouth, fill: openMouth ? '#6b1023' : 'none', stroke: p.woman ? '#a3123f' : INK, 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })}</g>`);
+  // the speaking mouth, shaped by lips.js while a line plays
+  s.push(`<g class="speak"><clipPath id="lips"><path/></clipPath><g clip-path="url(#lips)">${el('path', { d: 'M60 130h80v60H60z', fill: '#5a0c1f' })}${el('ellipse', { cx: 100, cy: 177, rx: 13, ry: 10, fill: '#d9566a' })}${el('path', { d: 'M78 140h44v13q-22 5-44 0z', fill: '#fff' })}</g>${el('path', { class: 'lip', fill: 'none', stroke: p.woman ? '#a3123f' : '#7d3a33', 'stroke-width': 4, 'stroke-linejoin': 'round' })}</g>`);
   if (p.tache) s.push(el('path', { d: 'M100 143c-8-6-24-4-34 8 14 0 26 2 34-2 8 4 20 2 34 2-10-12-26-14-34-8z', fill: p.hair, transform: `translate(${100 - 100 * p.tache} ${143 - 143 * p.tache}) scale(${p.tache})` }));
   if (emotion === 'sad') s.push(el('path', { d: 'M74 130q-7 12 0 15 7-3 0-15zM128 134q-7 12 0 15 7-3 0-15z', fill: '#6cc4ef' }));
   if (emotion === 'fear') s.push(el('path', { d: 'M142 76q-8 14 0 18 8-4 0-18z', fill: '#9bdcf7' }));
