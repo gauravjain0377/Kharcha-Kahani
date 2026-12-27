@@ -90,9 +90,9 @@ $('toggle').onclick = () => { if (!episode) return; playing ? pause() : play(Mat
 $('dub').onchange = async () => {
   if (!original) return;
   const language = $('dub').value, label = $('epLabel').textContent;
-  if (language === original.language) return load(original, label);
+  if (language === original.language) { load(original, label); return after(original, sampleShown); }
   pause(); $('dub').disabled = true; say('tvNote', `Dubbing into ${config.languages[language].name}…`);
-  try { load(await post(`/api/episode/${original.id}/dub`, { language }), label); }
+  try { const d = await post(`/api/episode/${original.id}/dub`, { language }); load(d, label); after(d, sampleShown); }
   catch (e) { $('dub').value = episode.language; say('tvNote', e.message, true); }
   $('dub').disabled = false;
 };
@@ -139,8 +139,8 @@ $('file').onchange = () => $('file').files[0] && read($('file').files[0]);
 $('trySample').onclick = async () => { try { read(new File([await (await api('/samples/november.csv')).blob()], 'november.csv', { type: 'text/csv' })); } catch (e) { say('upStatus', e.message, true); } };
 $('make').onclick = async () => {
   $('make').disabled = true; const started = Date.now();
-  const steps = ['Three writers are drafting your episode…', 'Checking every line against your statement…', 'Picking the most dramatic draft…'];
-  const tick = setInterval(() => say('mkStatus', steps[Math.min(2, Math.floor((Date.now() - started) / 9000))]), 500);
+  const steps = ['Five drafts of your episode are being written…', 'Checking every line against your statement…', 'Picking the most dramatic draft…'];
+  const tick = setInterval(() => say('mkStatus', steps[Math.min(2, Math.floor((Date.now() - started) / 4000))]), 500);
   try {
     const last = Math.max(...pending.map(t => Date.parse(t.date) || 0)), v = vow.get();
     // A promise only counts for a statement that ends after the one it was made on.
@@ -167,6 +167,7 @@ function after(e, sample) {
   }));
   $('idea').hidden = !s.idea;
   if (s.idea) $('idea').textContent = `Keep ${s.idea.label} to ${money(s.idea.limit)} a month and you save ${money(s.idea.yearly)} in a year.`;
+  $('plain').hidden = !e.plain?.length; $('plain').textContent = (e.plain || []).join(' '); $('plain').lang = e.language;
   $('prCat').replaceChildren(...s.categories.filter(c => c.id !== 'saving').map(c => new Option(c.label, c.id)));
   $('confirm').hidden = true; say('prStatus'); $('truth').hidden = $('promise').hidden = false;
 }

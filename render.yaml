@@ -1,0 +1,18 @@
+# One-click settings for render.com. Add SARVAM_API_KEY and the voice settings in the dashboard, not here.
+services:
+  - type: web
+    name: kharcha-kahani
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.mjs
+    healthCheckPath: /api/config
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: TTS_MODEL
+        sync: false
+      - key: TTS_EXPRESSIVE
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
