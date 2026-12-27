@@ -1,0 +1,14 @@
+{
+  "name": "kharcha-kahani",
+  "version": "0.1.0",
+  "description": "Your bank statement, performed as a TV serial. Built with Sarvam AI.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env --env-file-if-exists=.env server.mjs",
+    "test": "node --test",
+    "check": "node --env-file-if-exists=../.env --env-file-if-exists=.env scripts/check.mjs",
+    "samples": "node --env-file-if-exists=../.env --env-file-if-exists=.env scripts/make-demo.mjs"
+  }
+}
