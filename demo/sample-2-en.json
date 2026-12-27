@@ -1,0 +1,193 @@
+{
+ "language": "en-IN",
+ "title": "Bachat Bahu's Turn",
+ "names": {
+  "narrator": "Sutradhar",
+  "saving": "Bachat Bahu",
+  "bills": "Bill Babu",
+  "emi": "EMI Sasur",
+  "groceries": "Ration Dadi",
+  "food": "Chatori Nanad"
+ },
+ "writer": "deepseekv4.1-flash-1017-interactive",
+ "lines": [
+  {
+   "role": "narrator",
+   "text": "This month's book is open... and someone in this house is hiding something.",
+   "emotion": "whisper",
+   "sound": "none",
+   "clip": "b3cb0be2560d05c5a008b838f40f1071"
+  },
+  {
+   "role": "bills",
+   "text": "The promise letter is gone from my desk! All of December's accounts are ruined!",
+   "emotion": "angry",
+   "sound": "none",
+   "clip": "1a2bea17b941e75f547eeeb02f13241c"
+  },
+  {
+   "role": "food",
+   "text": "I didn't hide anything! I just... opened the app. To look. Just to look.",
+   "emotion": "fear",
+   "sound": "none",
+   "clip": "f90b915618861c289d789b32a22609e7"
+  },
+  {
+   "role": "groceries",
+   "text": "Don't lie! Who sent ₹2,940 to Bigbasket? I know the price of every single grain.",
+   "emotion": "angry",
+   "sound": "cough",
+   "clip": "dda4f77972135e8e7aa3069a861cf9ee"
+  },
+  {
+   "role": "emi",
+   "text": "Quiet! My installment day came and nobody even bothered to tell me?",
+   "emotion": "shout",
+   "sound": "none",
+   "clip": "cc4eb79ef4f93b9c5b74034767d43cbe"
+  },
+  {
+   "role": "saving",
+   "text": "I stood in the kitchen all month... nobody even looked at me.",
+   "emotion": "sad",
+   "sound": "none",
+   "clip": "983919b248037193f7db4c1af1b8e6be"
+  },
+  {
+   "role": "bills",
+   "text": "Wait... this paper says only ₹3,900 went out within the ₹7,000 limit.",
+   "emotion": "confused",
+   "sound": "none",
+   "clip": "78628b452af189044adc034c6a540727"
+  },
+  {
+   "role": "food",
+   "text": "Really? I kept my promise! I controlled myself, didn't break even once!",
+   "emotion": "happy",
+   "sound": "laugh",
+   "clip": "e1694a1a7787bcf3bf614ad42ae17cab"
+  },
+  {
+   "role": "emi",
+   "text": "Then how did the whole month's expense become ₹39,090? Whose doing is this?",
+   "emotion": "shout",
+   "sound": "none",
+   "clip": "d3d25b531d5eb9a5e8fd2773622ac2a4"
+  },
+  {
+   "role": "saving",
+   "text": "And there are ₹6,000 in my safe... for the first time, someone in this house said my name.",
+   "emotion": "happy",
+   "sound": "cry",
+   "clip": "e2dca0dc4e5d08d2c2deb722cd2d9574"
+  },
+  {
+   "role": "narrator",
+   "text": "Next month's promise is on your tongue now... and if anyone breaks it, everyone will see.",
+   "emotion": "whisper",
+   "sound": "sigh",
+   "clip": "122ae1882cd85ab6d694d35d17a47ed8"
+  }
+ ],
+ "summary": {
+  "from": "2026-12-01",
+  "to": "2026-12-30",
+  "days": 30,
+  "income": 6200000,
+  "saved": 600000,
+  "spent": 3909000,
+  "categories": [
+   {
+    "id": "bills",
+    "label": "Rent and bills",
+    "total": 1779000,
+    "count": 2,
+    "perMonth": 1779000,
+    "top": "House Rent",
+    "topTotal": 1650000,
+    "topCount": 1
+   },
+   {
+    "id": "emi",
+    "label": "EMI and loans",
+    "total": 745000,
+    "count": 1,
+    "perMonth": 745000,
+    "top": "Personal Loan EMI",
+    "topTotal": 745000,
+    "topCount": 1
+   },
+   {
+    "id": "saving",
+    "label": "Savings and investments",
+    "total": 600000,
+    "count": 1,
+    "perMonth": 600000,
+    "top": "SIP Mutual Fund",
+    "topTotal": 600000,
+    "topCount": 1
+   },
+   {
+    "id": "groceries",
+    "label": "Groceries",
+    "total": 406000,
+    "count": 2,
+    "perMonth": 406000,
+    "top": "Bigbasket",
+    "topTotal": 294000,
+    "topCount": 1
+   },
+   {
+    "id": "food",
+    "label": "Food delivery and eating out",
+    "total": 390000,
+    "count": 5,
+    "perMonth": 390000,
+    "top": "Zomato",
+    "topTotal": 203800,
+    "topCount": 2
+   },
+   {
+    "id": "subs",
+    "label": "Subscriptions",
+    "total": 226700,
+    "count": 3,
+    "perMonth": 226700,
+    "top": "GYM Membership Autopay",
+    "topTotal": 149900,
+    "topCount": 1
+   },
+   {
+    "id": "shopping",
+    "label": "Shopping",
+    "total": 184900,
+    "count": 1,
+    "perMonth": 184900,
+    "top": "Amazon PAY India",
+    "topTotal": 184900,
+    "topCount": 1
+   },
+   {
+    "id": "travel",
+    "label": "Travel and fuel",
+    "total": 177400,
+    "count": 2,
+    "perMonth": 177400,
+    "top": "Indian OIL Petrol Pump",
+    "topTotal": 150000,
+    "topCount": 1
+   }
+  ],
+  "idea": null
+ },
+ "verdict": {
+  "category": "food",
+  "label": "Food delivery and eating out",
+  "limit": 700000,
+  "actual": 390000,
+  "kept": true,
+  "gap": 310000
+ },
+ "plain": [],
+ "id": "sample-2-en"
+}

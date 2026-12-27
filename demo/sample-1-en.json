@@ -1,10 +1,10 @@
 {
  "language": "en-IN",
- "title": "THE RECORD OF HIDDEN KNOWLEDGE BEGAN TO BE MADE IN THE BOOKS",
+ "title": "THE HIDDEN ENVELOPE",
  "names": {
   "narrator": "Sutradhar",
   "saving": "Bachat Bahu",
-  "bills": "Bill babu",
+  "bills": "Bill Babu",
   "food": "Chatori Nanad",
   "emi": "EMI Sasur"
  },
@@ -12,73 +12,80 @@
  "lines": [
   {
    "role": "narrator",
-   "text": "It's late. The whole house is sleeping... but the door of the bank is not opening.",
+   "text": "It's the dead of night. An unsealed envelope lies on Bill Babu's desk.",
    "emotion": "whisper",
    "sound": "none",
-   "clip": "ce243fbc6db5729be4d90a07ec784aea"
+   "clip": "494d3e817ac5d7e823a5597dc14a786f"
   },
   {
    "role": "bills",
-   "text": "Who hid the Swiggy bill in my account? 8 times!",
+   "text": "Who hid this envelope under my household account book? Money has gone to Swiggy 8 times!",
    "emotion": "angry",
-   "sound": "cough",
-   "clip": "992206e2987b40d94cba050236c6770a"
+   "sound": "none",
+   "clip": "3f143f7285b3e2bc547d4c006e01bb04"
   },
   {
    "role": "food",
-   "text": "Me not! I had just opened the app. To see. Just to see.",
+   "text": "I didn't hide it! I only opened the app. Just to look.",
    "emotion": "fear",
    "sound": "none",
-   "clip": "01cbca16e8d430d251f8191ea17d40d0"
-  },
-  {
-   "role": "saving",
-   "text": "I stayed in the kitchen the entire month. No one even looked at me.",
-   "emotion": "sad",
-   "sound": "sigh",
-   "clip": "ae5288fc29a15e502b26ea7392b128c1"
+   "clip": "eeefa97974db36591450cecd828bf142"
   },
   {
    "role": "emi",
-   "text": "Shh! In my time it was home cooked food and not the processed stuff!",
+   "text": "Quiet! In my day, food was made at home, not outside.",
    "emotion": "shout",
-   "sound": "none",
-   "clip": "6a8170fa7d6ce2cb63e5fc54bbce60fa"
-  },
-  {
-   "role": "narrator",
-   "text": "Just then, a piece of paper dropped from under the pillow. Everybody's out of breath.",
-   "emotion": "whisper",
-   "sound": "none",
-   "clip": "0f527c256110f5bd1c1729531e33d025"
-  },
-  {
-   "role": "bills",
-   "text": "₹5,872! Only for Swiggy, sir? It's a simple burglary!",
-   "emotion": "angry",
-   "sound": "none",
-   "clip": "5567cbdab504ff1d051e53c2067ad968"
-  },
-  {
-   "role": "food",
-   "text": "Yeah... I spent ₹10,000. 13 times. Please forgive me.",
-   "emotion": "sad",
-   "sound": "cry",
-   "clip": "97a7af9af69cbbc96b14393b8244ee36"
+   "sound": "cough",
+   "clip": "4a220a2522c36114855f43945bc25509"
   },
   {
    "role": "saving",
-   "text": "So now listen. A fixed monthly rule of ₹7,000, so you will be saving ₹36,000 per year.",
+   "text": "I stood in the kitchen all month. No one even looked at me.",
+   "emotion": "sad",
+   "sound": "none",
+   "clip": "416bace40deb5e8a24e02d6d0bd7a43f"
+  },
+  {
+   "role": "bills",
+   "text": "The envelope is open! ₹10,000 on food and drink!",
+   "emotion": "shout",
+   "sound": "none",
+   "clip": "8ab15d4de473a512f9a78fc229d2258a"
+  },
+  {
+   "role": "food",
+   "text": "Yes, ₹5,872 went to Swiggy alone. I was hungry, that's all.",
+   "emotion": "confused",
+   "sound": "none",
+   "clip": "9e0814d8ff456abceef56b36d9c3c5d5"
+  },
+  {
+   "role": "bills",
+   "text": "And my account has a pile of ₹17,930. But I didn't hide it.",
+   "emotion": "sad",
+   "sound": "sigh",
+   "clip": "c12a49d0ecc4497b1ed7c0c403820b77"
+  },
+  {
+   "role": "saving",
+   "text": "Then listen. Let's set a limit of ₹7,000 every month, and we'll save ₹36,000 a year.",
    "emotion": "happy",
    "sound": "laugh",
-   "clip": "a2602c8673f7989413042ed4af48d373"
+   "clip": "d1a022344111304a95f266ee2aa1bb3f"
+  },
+  {
+   "role": "emi",
+   "text": "A limit means a limit! I'll come again on the next date.",
+   "emotion": "angry",
+   "sound": "none",
+   "clip": "4044ce4e766aba08fb6356a7ad25b268"
   },
   {
    "role": "narrator",
-   "text": "Everyone shut up. But the question is... will anyone promise to come next month?",
+   "text": "Everyone is quiet. So tell me, who will make next month's promise?",
    "emotion": "whisper",
    "sound": "none",
-   "clip": "07aea40801d1b67dfead1961eb813b76"
+   "clip": "5467ecf2e40a995e6e7c89a42d1be8a4"
   }
  ],
  "summary": {
@@ -189,5 +196,6 @@
   }
  },
  "verdict": null,
+ "plain": [],
  "id": "sample-1-en"
 }
