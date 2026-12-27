@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { castFor, factsFor, performance, problemsWith, sameFigures } from '../lib/episode.mjs';
+import { castFor, factsFor, fill, parseScript, performance, problemsWith, sameFigures } from '../lib/episode.mjs';
 import { LANGUAGES } from '../lib/languages.mjs';
 import { CATEGORIES, ROLES, voiceFor } from '../lib/cast.mjs';
 
 const summary = { spent: 1000000, saved: 100000, idea: null, categories: [{ id: 'food', label: 'Food', total: 1000000, count: 14, top: 'SWIGGY', topTotal: 600000, topCount: 8 }, { id: 'people', label: 'Friends', total: 1, count: 1, top: 'ROHAN VERMA', topTotal: 1, topCount: 1 }] };
 const facts = factsFor(summary, null), roles = castFor(summary, null);
-const script = text => ({ title: 'Raaz', lines: [...Array.from({ length: 9 }, () => ({ role: 'food', text })), { role: 'narrator', text: 'Next month?' }] });
+const script = text => ({ title: 'Raaz', lines: [...Array.from({ length: 9 }, () => ({ role: 'food', text })), { role: 'narrator', text: 'Next month?' }].map((l, i) => ({ ...l, emotion: ['happy', 'sad', 'fear', 'angry'][i % 4], sound: 'none' })) });
 
 test('the writer never gets a private person\'s name', () => assert.doesNotMatch(JSON.stringify(facts), /ROHAN/));
 test('a typed number is refused, a slot is fine', () => {
@@ -32,3 +32,11 @@ test('a dub may not touch the figures or the currency', () => {
   assert.ok(sameFigures('₹10,000, 13 बार', '13 times, ₹10,000'));
   for (const wrong of ['$10,000, 13 times', '₹1,000, 13 times', '10,000, 13 times', '₹10,000, many times']) assert.equal(sameFigures('₹10,000, 13 बार', wrong), false, wrong);
 });
+test('a plain-text script is read back, even with names in place of role codes', () => {
+  const s = parseScript('TITLE | Raaz\nLINE | चटोरी ननद | fear | cry | "It was not me!"\n**LINE** | Bill Babu | Angry | none | Lies!\nLINE | narrator | सूत्रधार | whisper | gasp | Next month?');
+  assert.deepEqual(s.lines.map(l => l.role), ['food', 'bills', 'narrator']);
+  assert.equal(s.lines[0].text, 'It was not me!'); assert.equal(s.lines[1].emotion, 'angry');
+  assert.deepEqual(s.lines[2], { role: 'narrator', emotion: 'whisper', sound: 'none', text: 'Next month?' });
+});
+test('"rupees" is not said twice', () => assert.equal(fill('मेरा हिस्सा {{x}} रुपये है', { x: { value: '₹7,450' } }), 'मेरा हिस्सा ₹7,450 है'));
+test('a character may not describe itself', () => assert.equal(problemsWith(script('चटोरी ननद कांपती है'), facts, roles).length, 9));

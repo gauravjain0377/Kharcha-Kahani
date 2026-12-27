@@ -1,0 +1,192 @@
+{
+ "language": "hi-IN",
+ "title": "छिपा हुआ लिफ़ाफ़ा",
+ "names": {
+  "narrator": "सूत्रधार",
+  "saving": "बचत बहू",
+  "bills": "बिल बाबू",
+  "food": "चटोरी ननद",
+  "emi": "ईएमआई ससुर"
+ },
+ "writer": "deepseekv4.1-flash-1017-interactive",
+ "lines": [
+  {
+   "role": "narrator",
+   "text": "रात का सन्नाटा है। बिल बाबू की मेज़ पर लिफ़ाफ़ा पड़ा है, बिना मुहर का।",
+   "emotion": "whisper",
+   "sound": "none"
+  },
+  {
+   "role": "bills",
+   "text": "यह लिफ़ाफ़ा मेरी बही के नीचे किसने छिपाया? Swiggy को 8 बार पैसा गया है!",
+   "emotion": "angry",
+   "sound": "none"
+  },
+  {
+   "role": "food",
+   "text": "मैंने नहीं छिपाया! मैंने बस ऐप खोला था। देखने के लिए।",
+   "emotion": "fear",
+   "sound": "none"
+  },
+  {
+   "role": "emi",
+   "text": "चुप! मेरे ज़माने में खाना घर में बनता था, बाहर नहीं।",
+   "emotion": "shout",
+   "sound": "cough"
+  },
+  {
+   "role": "saving",
+   "text": "महीने भर मैं रसोई में खड़ी रही। किसी ने मेरी तरफ़ देखा भी नहीं।",
+   "emotion": "sad",
+   "sound": "none"
+  },
+  {
+   "role": "bills",
+   "text": "लिफ़ाफ़ा खुला! खाने-पीने पर पूरा ₹10,000!",
+   "emotion": "shout",
+   "sound": "none"
+  },
+  {
+   "role": "food",
+   "text": "हाँ, ₹5,872 तो अकेले Swiggy को गया। भूख लगी थी, बस।",
+   "emotion": "confused",
+   "sound": "none"
+  },
+  {
+   "role": "bills",
+   "text": "और मेरे खाते में ₹17,930 का ढेर है। मगर छिपाया मैंने नहीं।",
+   "emotion": "sad",
+   "sound": "sigh"
+  },
+  {
+   "role": "saving",
+   "text": "तो सुनिए। हर महीने ₹7,000 की सीमा रखें, साल में ₹36,000 बच जाएंगे।",
+   "emotion": "happy",
+   "sound": "laugh"
+  },
+  {
+   "role": "emi",
+   "text": "सीमा का मतलब सीमा ही होता है! अगली तारीख़ को मैं फिर आऊँगा।",
+   "emotion": "angry",
+   "sound": "none"
+  },
+  {
+   "role": "narrator",
+   "text": "सब चुप हैं। तो बोलिए, अगले महीने का वादा कौन करेगा?",
+   "emotion": "whisper",
+   "sound": "none"
+  }
+ ],
+ "summary": {
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "days": 30,
+  "income": 6200000,
+  "saved": 100000,
+  "spent": 4985200,
+  "categories": [
+   {
+    "id": "bills",
+    "label": "Rent and bills",
+    "total": 1793000,
+    "count": 2,
+    "perMonth": 1793000,
+    "top": "House Rent",
+    "topTotal": 1650000,
+    "topCount": 1
+   },
+   {
+    "id": "food",
+    "label": "Food delivery and eating out",
+    "total": 1000000,
+    "count": 13,
+    "perMonth": 1000000,
+    "top": "Swiggy",
+    "topTotal": 587200,
+    "topCount": 8
+   },
+   {
+    "id": "emi",
+    "label": "EMI and loans",
+    "total": 745000,
+    "count": 1,
+    "perMonth": 745000,
+    "top": "Personal Loan EMI",
+    "topTotal": 745000,
+    "topCount": 1
+   },
+   {
+    "id": "shopping",
+    "label": "Shopping",
+    "total": 578800,
+    "count": 2,
+    "perMonth": 578800,
+    "top": "Myntra Designs",
+    "topTotal": 329900,
+    "topCount": 1
+   },
+   {
+    "id": "groceries",
+    "label": "Groceries",
+    "total": 259900,
+    "count": 2,
+    "perMonth": 259900,
+    "top": "Bigbasket",
+    "topTotal": 186500,
+    "topCount": 1
+   },
+   {
+    "id": "subs",
+    "label": "Subscriptions",
+    "total": 226700,
+    "count": 3,
+    "perMonth": 226700,
+    "top": "GYM Membership Autopay",
+    "topTotal": 149900,
+    "topCount": 1
+   },
+   {
+    "id": "people",
+    "label": "Friends and family",
+    "total": 200000,
+    "count": 1,
+    "perMonth": 200000,
+    "top": "Rohan Verma",
+    "topTotal": 200000,
+    "topCount": 1
+   },
+   {
+    "id": "travel",
+    "label": "Travel and fuel",
+    "total": 181800,
+    "count": 2,
+    "perMonth": 181800,
+    "top": "Indian OIL Petrol Pump",
+    "topTotal": 150000,
+    "topCount": 1
+   },
+   {
+    "id": "saving",
+    "label": "Savings and investments",
+    "total": 100000,
+    "count": 1,
+    "perMonth": 100000,
+    "top": "SIP Mutual Fund",
+    "topTotal": 100000,
+    "topCount": 1
+   }
+  ],
+  "idea": {
+   "category": "food",
+   "label": "Food delivery and eating out",
+   "limit": 700000,
+   "monthly": 300000,
+   "yearly": 3600000
+  }
+ },
+ "verdict": null,
+ "plain": [
+  "आपने ₹49,852 खर्च किए और ₹1,000 बचा लिए।",
+  "भोजन वितरण और बाहर खाने पर अधिकतम ₹7,000 प्रति माह खर्च करें और आप एक वर्ष में ₹36,000 की बचत करेंगे।"
+ ]
+}

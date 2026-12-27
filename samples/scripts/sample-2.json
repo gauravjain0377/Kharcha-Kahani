@@ -1,0 +1,183 @@
+{
+ "language": "hi-IN",
+ "title": "बचत बहू की बारी",
+ "names": {
+  "narrator": "सूत्रधार",
+  "saving": "बचत बहू",
+  "bills": "बिल बाबू",
+  "emi": "ईएमआई ससुर",
+  "groceries": "राशन दादी",
+  "food": "चटोरी ननद"
+ },
+ "writer": "deepseekv4.1-flash-1017-interactive",
+ "lines": [
+  {
+   "role": "narrator",
+   "text": "इस महीने की किताब खुली है... और इस घर में कोई कुछ छिपा रहा है।",
+   "emotion": "whisper",
+   "sound": "none"
+  },
+  {
+   "role": "bills",
+   "text": "मेरी मेज़ से वादे की चिट्ठी गायब है! दिसंबर का पूरा हिसाब धूल में मिला है।",
+   "emotion": "angry",
+   "sound": "none"
+  },
+  {
+   "role": "food",
+   "text": "मैंने कुछ नहीं छिपाया! मैंने बस... ऐप खोला था। देखने के लिए। बस देखने के लिए।",
+   "emotion": "fear",
+   "sound": "none"
+  },
+  {
+   "role": "groceries",
+   "text": "झूठ मत बोल! Bigbasket को ₹2,940 किसने भेजे? मैं हर दाने का दाम जानती हूँ।",
+   "emotion": "angry",
+   "sound": "cough"
+  },
+  {
+   "role": "emi",
+   "text": "चुप! मेरी किस्त का दिन आया और किसी ने मेरी ख़बर तक नहीं ली?",
+   "emotion": "shout",
+   "sound": "none"
+  },
+  {
+   "role": "saving",
+   "text": "मैं महीने भर रसोई में खड़ी रही... किसी ने मेरी तरफ़ देखा तक नहीं।",
+   "emotion": "sad",
+   "sound": "none"
+  },
+  {
+   "role": "bills",
+   "text": "रुको... ये काग़ज़ कहता है कि ₹7,000 की हद में सिर्फ़ ₹3,900 ही गए।",
+   "emotion": "confused",
+   "sound": "none"
+  },
+  {
+   "role": "food",
+   "text": "सच में? मैंने वादा निभाया! मैंने खुद पर काबू रखा, एक बार भी नहीं टूटा!",
+   "emotion": "happy",
+   "sound": "laugh"
+  },
+  {
+   "role": "emi",
+   "text": "तो फिर पूरे महीने का खर्चा ₹39,090 कैसे हो गया? ये किसका कारनामा है?",
+   "emotion": "shout",
+   "sound": "none"
+  },
+  {
+   "role": "saving",
+   "text": "और मेरी तिजोरी में ₹6,000 हैं... पहली बार इस घर में किसी ने मेरा नाम लिया।",
+   "emotion": "happy",
+   "sound": "cry"
+  },
+  {
+   "role": "narrator",
+   "text": "अगले महीने का वादा अब आपकी ज़ुबान पर है... और अगर कोई तोड़ेगा, तो सब देखेंगे।",
+   "emotion": "whisper",
+   "sound": "sigh"
+  }
+ ],
+ "summary": {
+  "from": "2026-12-01",
+  "to": "2026-12-30",
+  "days": 30,
+  "income": 6200000,
+  "saved": 600000,
+  "spent": 3909000,
+  "categories": [
+   {
+    "id": "bills",
+    "label": "Rent and bills",
+    "total": 1779000,
+    "count": 2,
+    "perMonth": 1779000,
+    "top": "House Rent",
+    "topTotal": 1650000,
+    "topCount": 1
+   },
+   {
+    "id": "emi",
+    "label": "EMI and loans",
+    "total": 745000,
+    "count": 1,
+    "perMonth": 745000,
+    "top": "Personal Loan EMI",
+    "topTotal": 745000,
+    "topCount": 1
+   },
+   {
+    "id": "saving",
+    "label": "Savings and investments",
+    "total": 600000,
+    "count": 1,
+    "perMonth": 600000,
+    "top": "SIP Mutual Fund",
+    "topTotal": 600000,
+    "topCount": 1
+   },
+   {
+    "id": "groceries",
+    "label": "Groceries",
+    "total": 406000,
+    "count": 2,
+    "perMonth": 406000,
+    "top": "Bigbasket",
+    "topTotal": 294000,
+    "topCount": 1
+   },
+   {
+    "id": "food",
+    "label": "Food delivery and eating out",
+    "total": 390000,
+    "count": 5,
+    "perMonth": 390000,
+    "top": "Zomato",
+    "topTotal": 203800,
+    "topCount": 2
+   },
+   {
+    "id": "subs",
+    "label": "Subscriptions",
+    "total": 226700,
+    "count": 3,
+    "perMonth": 226700,
+    "top": "GYM Membership Autopay",
+    "topTotal": 149900,
+    "topCount": 1
+   },
+   {
+    "id": "shopping",
+    "label": "Shopping",
+    "total": 184900,
+    "count": 1,
+    "perMonth": 184900,
+    "top": "Amazon PAY India",
+    "topTotal": 184900,
+    "topCount": 1
+   },
+   {
+    "id": "travel",
+    "label": "Travel and fuel",
+    "total": 177400,
+    "count": 2,
+    "perMonth": 177400,
+    "top": "Indian OIL Petrol Pump",
+    "topTotal": 150000,
+    "topCount": 1
+   }
+  ],
+  "idea": null
+ },
+ "verdict": {
+  "category": "food",
+  "label": "Food delivery and eating out",
+  "limit": 700000,
+  "actual": 390000,
+  "kept": true,
+  "gap": 310000
+ },
+ "plain": [
+  "आपने भोजन वितरण और बाहर खाने पर अधिकतम ₹7,000 प्रति माह खर्च करने का वादा किया था। आपने ₹3,900 खर्च किए। आपने अपना वादा पूरा किया!"
+ ]
+}

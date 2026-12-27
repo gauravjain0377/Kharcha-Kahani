@@ -5,7 +5,7 @@ import { CATEGORIES, ROLES } from './lib/cast.mjs';
 import { LANGUAGES } from './lib/languages.mjs';
 import * as sarvam from './lib/sarvam.mjs';
 import { amountIn, checkPromise, cleanTransactions, parseCsv, summarise, withIdea } from './lib/ledger.mjs';
-import { dubEpisode, performance, readPromise, sortTransactions, writeEpisode } from './lib/episode.mjs';
+import { dubEpisode, performance, plainFacts, readPromise, sortTransactions, writeEpisode } from './lib/episode.mjs';
 import { audioKey, getAudio, getEpisode, newId, path, putAudio, putEpisode } from './lib/store.mjs';
 import { allow, inTurn, spendCharacters } from './lib/limits.mjs';
 
@@ -103,8 +103,8 @@ const routes = [
     const promise = body.promise && { category: String(body.promise.category), limit: Math.round(Number(body.promise.limit)) };
     const verdict = checkPromise(promise, summary);
     if (verdict?.kept && summary.idea?.category === verdict.category) summary.idea = null; // They already did it.
-    const written = await writeEpisode({ summary, verdict, language });
-    return view(await putEpisode({ id: newId(), ...written, summary, verdict }));
+    const [written, plain] = await Promise.all([writeEpisode({ summary, verdict, language }), plainFacts({ summary, verdict }, language)]);
+    return view(await putEpisode({ id: newId(), ...written, summary, verdict, plain }));
   }],
   ['GET', /^\/api\/episode\/([\w-]+)$/, async (req, [id]) => { const e = await getEpisode(id); if (!e) throw fail(404, 'That episode is no longer on the server.'); return view(e); }],
   ['POST', /^\/api\/episode\/([\w-]+)\/dub$/, async (req, [id]) => {
@@ -114,9 +114,9 @@ const routes = [
     const done = await getEpisode(dubId);
     if (done) return view(done);
     guard(req, 'dub', 20);
-    const dubbed = await dubEpisode(e, language);
+    const [dubbed, plain] = await Promise.all([dubEpisode(e, language), plainFacts(e, language)]);
     dubbed.lines = dubbed.lines.map(({ clip: _, ...l }) => l);
-    return view(await putEpisode({ ...dubbed, id: dubId }));
+    return view(await putEpisode({ ...dubbed, plain, id: dubId }));
   }],
   ['GET', /^\/api\/voice\/([\w-]+)\/(\d+)$/, async (req, [id, n]) => {
     guard(req, 'voice', 400);
