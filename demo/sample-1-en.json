@@ -1,0 +1,193 @@
+{
+ "language": "en-IN",
+ "title": "THE RECORD OF HIDDEN KNOWLEDGE BEGAN TO BE MADE IN THE BOOKS",
+ "names": {
+  "narrator": "Sutradhar",
+  "saving": "Bachat Bahu",
+  "bills": "Bill babu",
+  "food": "Chatori Nanad",
+  "emi": "EMI Sasur"
+ },
+ "writer": "deepseekv4.1-flash-1017-interactive",
+ "lines": [
+  {
+   "role": "narrator",
+   "text": "It's late. The whole house is sleeping... but the door of the bank is not opening.",
+   "emotion": "whisper",
+   "sound": "none",
+   "clip": "ce243fbc6db5729be4d90a07ec784aea"
+  },
+  {
+   "role": "bills",
+   "text": "Who hid the Swiggy bill in my account? 8 times!",
+   "emotion": "angry",
+   "sound": "cough",
+   "clip": "992206e2987b40d94cba050236c6770a"
+  },
+  {
+   "role": "food",
+   "text": "Me not! I had just opened the app. To see. Just to see.",
+   "emotion": "fear",
+   "sound": "none",
+   "clip": "01cbca16e8d430d251f8191ea17d40d0"
+  },
+  {
+   "role": "saving",
+   "text": "I stayed in the kitchen the entire month. No one even looked at me.",
+   "emotion": "sad",
+   "sound": "sigh",
+   "clip": "ae5288fc29a15e502b26ea7392b128c1"
+  },
+  {
+   "role": "emi",
+   "text": "Shh! In my time it was home cooked food and not the processed stuff!",
+   "emotion": "shout",
+   "sound": "none",
+   "clip": "6a8170fa7d6ce2cb63e5fc54bbce60fa"
+  },
+  {
+   "role": "narrator",
+   "text": "Just then, a piece of paper dropped from under the pillow. Everybody's out of breath.",
+   "emotion": "whisper",
+   "sound": "none",
+   "clip": "0f527c256110f5bd1c1729531e33d025"
+  },
+  {
+   "role": "bills",
+   "text": "₹5,872! Only for Swiggy, sir? It's a simple burglary!",
+   "emotion": "angry",
+   "sound": "none",
+   "clip": "5567cbdab504ff1d051e53c2067ad968"
+  },
+  {
+   "role": "food",
+   "text": "Yeah... I spent ₹10,000. 13 times. Please forgive me.",
+   "emotion": "sad",
+   "sound": "cry",
+   "clip": "97a7af9af69cbbc96b14393b8244ee36"
+  },
+  {
+   "role": "saving",
+   "text": "So now listen. A fixed monthly rule of ₹7,000, so you will be saving ₹36,000 per year.",
+   "emotion": "happy",
+   "sound": "laugh",
+   "clip": "a2602c8673f7989413042ed4af48d373"
+  },
+  {
+   "role": "narrator",
+   "text": "Everyone shut up. But the question is... will anyone promise to come next month?",
+   "emotion": "whisper",
+   "sound": "none",
+   "clip": "07aea40801d1b67dfead1961eb813b76"
+  }
+ ],
+ "summary": {
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "days": 30,
+  "income": 6200000,
+  "saved": 100000,
+  "spent": 4985200,
+  "categories": [
+   {
+    "id": "bills",
+    "label": "Rent and bills",
+    "total": 1793000,
+    "count": 2,
+    "perMonth": 1793000,
+    "top": "House Rent",
+    "topTotal": 1650000,
+    "topCount": 1
+   },
+   {
+    "id": "food",
+    "label": "Food delivery and eating out",
+    "total": 1000000,
+    "count": 13,
+    "perMonth": 1000000,
+    "top": "Swiggy",
+    "topTotal": 587200,
+    "topCount": 8
+   },
+   {
+    "id": "emi",
+    "label": "EMI and loans",
+    "total": 745000,
+    "count": 1,
+    "perMonth": 745000,
+    "top": "Personal Loan EMI",
+    "topTotal": 745000,
+    "topCount": 1
+   },
+   {
+    "id": "shopping",
+    "label": "Shopping",
+    "total": 578800,
+    "count": 2,
+    "perMonth": 578800,
+    "top": "Myntra Designs",
+    "topTotal": 329900,
+    "topCount": 1
+   },
+   {
+    "id": "groceries",
+    "label": "Groceries",
+    "total": 259900,
+    "count": 2,
+    "perMonth": 259900,
+    "top": "Bigbasket",
+    "topTotal": 186500,
+    "topCount": 1
+   },
+   {
+    "id": "subs",
+    "label": "Subscriptions",
+    "total": 226700,
+    "count": 3,
+    "perMonth": 226700,
+    "top": "GYM Membership Autopay",
+    "topTotal": 149900,
+    "topCount": 1
+   },
+   {
+    "id": "people",
+    "label": "Friends and family",
+    "total": 200000,
+    "count": 1,
+    "perMonth": 200000,
+    "top": "Rohan Verma",
+    "topTotal": 200000,
+    "topCount": 1
+   },
+   {
+    "id": "travel",
+    "label": "Travel and fuel",
+    "total": 181800,
+    "count": 2,
+    "perMonth": 181800,
+    "top": "Indian OIL Petrol Pump",
+    "topTotal": 150000,
+    "topCount": 1
+   },
+   {
+    "id": "saving",
+    "label": "Savings and investments",
+    "total": 100000,
+    "count": 1,
+    "perMonth": 100000,
+    "top": "SIP Mutual Fund",
+    "topTotal": 100000,
+    "topCount": 1
+   }
+  ],
+  "idea": {
+   "category": "food",
+   "label": "Food delivery and eating out",
+   "limit": 700000,
+   "monthly": 300000,
+   "yearly": 3600000
+  }
+ },
+ "verdict": null,
+ "id": "sample-1-en"
+}

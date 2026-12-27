@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kharcha Kahani: your bank statement as a TV serial</title>
+<meta name="description" content="Upload a statement. Watch your spending fight it out in a one-minute family drama, in 11 languages. Then make a promise.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">Kharcha Kahani <span lang="hi">खर्चा कहानी</span></a>
+</header>
+
+<main>
+  <section class="show" aria-label="Television">
+    <div class="intro">
+      <h1>Your bank statement, now a TV serial.</h1>
+      <p>Food Delivery is hiding something. EMI is furious. Savings stands in the corner, ignored. Watch the drama, then promise to change the ending.</p>
+    </div>
+
+    <div class="tv">
+      <div class="screen" id="screen">
+        <div class="set" id="set"><div class="portrait" id="portrait"></div></div>
+        <div class="titlecard" id="titlecard">
+          <p class="ep" id="epLabel">Sample episode</p>
+          <p class="eptitle" id="epTitle">Loading…</p>
+          <button class="play" id="bigPlay" type="button">Play episode</button>
+        </div>
+        <div class="lower" id="lower" hidden><b id="who"></b><span id="whoEn"></span></div>
+        <p class="sub" id="sub" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <button id="toggle" type="button">Play</button>
+        <div class="bar" role="progressbar" aria-label="Episode progress" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="fill"></i></div>
+        <label>Language <select id="dub"></select></label>
+        <a id="save" class="quiet" download="kharcha-kahani.mp3">Save audio</a>
+      </div>
+      <p class="note" id="tvNote" role="status">Every voice is AI-generated.</p>
+    </div>
+    <div class="samples" id="samples" hidden>
+      <button type="button" data-ep="sample-1" aria-pressed="true">November: the secret</button>
+      <button type="button" data-ep="sample-2" aria-pressed="false">December: was the promise kept?</button>
+    </div>
+  </section>
+
+  <section class="card" id="upload" aria-labelledby="upH">
+    <h2 id="upH">Star in your own</h2>
+    <p>Use a bank or UPI statement as PDF, photo or CSV. Account numbers and UPI IDs are removed, and the statement is not saved on this server.</p>
+    <p class="vow" id="vowNote" hidden></p>
+    <div class="row">
+      <label class="field">Episode language <select id="lang"></select></label>
+      <label class="file"><input type="file" id="file" accept=".pdf,.csv,.txt,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png,text/csv"><span>Choose a statement</span></label>
+      <button type="button" class="quiet" id="trySample">Try with a made-up statement</button>
+    </div>
+    <p class="status" id="upStatus" role="status"></p>
+  </section>
+
+  <section class="card" id="review" hidden aria-labelledby="rvH">
+    <h2 id="rvH" tabindex="-1">Check the cast</h2>
+    <p>Move anything that is in the wrong place. Payments we were unsure about come first.</p>
+    <div class="tablewrap"><table><thead><tr><th>Paid to</th><th class="num">Times</th><th class="num">Amount</th><th>Plays the part of</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button type="button" class="main" id="make">Make my episode</button>
+    <p class="status" id="mkStatus" role="status"></p>
+  </section>
+
+  <section class="card" id="truth" hidden aria-labelledby="trH">
+    <h2 id="trH">The real numbers</h2>
+    <p id="trLead"></p>
+    <ul class="bars" id="bars"></ul>
+    <p class="idea" id="idea" hidden></p>
+  </section>
+
+  <section class="card promise" id="promise" hidden aria-labelledby="prH">
+    <h2 id="prH">Make a promise</h2>
+    <p>Say a monthly limit out loud, in any of the languages. For example: “Next month, only ₹4,000 on food.” Your next episode will tell everyone whether you kept it.</p>
+    <div class="row">
+      <button type="button" class="main" id="mic">Speak your promise</button>
+      <form id="typed"><label class="field">Or type it <input id="typedText" autocomplete="off" maxlength="200"></label><button class="quiet">Use this</button></form>
+    </div>
+    <p class="status" id="prStatus" role="status"></p>
+    <form id="confirm" hidden>
+      <label class="field">Spending <select id="prCat"></select></label>
+      <label class="field">Limit per month, ₹ <input id="prLimit" type="number" min="1" max="10000000" step="1" required></label>
+      <button class="main">I promise</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Built with Sarvam AI for the Sarvam Year-End Hackathon. A comedy about spending, not financial advice.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

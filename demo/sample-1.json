@@ -1,0 +1,193 @@
+{
+ "language": "hi-IN",
+ "title": "बही में छुपा राज़",
+ "names": {
+  "narrator": "सूत्रधार",
+  "saving": "बचत बहू",
+  "bills": "बिल बाबू",
+  "food": "चटोरी ननद",
+  "emi": "ईएमआई ससुर"
+ },
+ "writer": "deepseekv4.1-flash-1017-interactive",
+ "lines": [
+  {
+   "role": "narrator",
+   "text": "देर रात है। पूरा घर सो रहा है... पर बही का दरवाज़ा नहीं।",
+   "emotion": "whisper",
+   "sound": "none",
+   "clip": "0872f3c2fd33ee84618ab68435770623"
+  },
+  {
+   "role": "bills",
+   "text": "किसने मेरी बही में Swiggy का बिल छुपाया? 8 बार!",
+   "emotion": "angry",
+   "sound": "cough",
+   "clip": "2f29d7cf9571aa8615dadff9ac49deba"
+  },
+  {
+   "role": "food",
+   "text": "मैंने नहीं! मैंने बस... ऐप खोला था। देखने के लिए। बस देखने के लिए।",
+   "emotion": "fear",
+   "sound": "none",
+   "clip": "ad0564d36b00b407980d52479f3469cb"
+  },
+  {
+   "role": "saving",
+   "text": "पूरे महीने मैं रसोई में खड़ी रही। किसी ने मेरी तरफ़ देखा तक नहीं।",
+   "emotion": "sad",
+   "sound": "sigh",
+   "clip": "ca517630ad8d0fa19ea9daa198614e70"
+  },
+  {
+   "role": "emi",
+   "text": "चुप! मेरे ज़माने में खाना घर में बनता था, बाहर से नहीं आता था!",
+   "emotion": "shout",
+   "sound": "none",
+   "clip": "101d4659a022db2f14f04525183f05bf"
+  },
+  {
+   "role": "narrator",
+   "text": "तभी तकिये के नीचे से एक लिफ़ाफ़ा गिरा। सबकी साँस रुक गई।",
+   "emotion": "whisper",
+   "sound": "none",
+   "clip": "a9f7e1757b17a27d532457f2e4671ac7"
+  },
+  {
+   "role": "bills",
+   "text": "₹5,872! सिर्फ़ Swiggy को? ये तो सीधी चोरी है!",
+   "emotion": "angry",
+   "sound": "none",
+   "clip": "73b76e2b12c4d79ee695a726a55d2fc2"
+  },
+  {
+   "role": "food",
+   "text": "हाँ... मैंने ₹10,000 खर्च किया। 13 बार। माफ़ कर दो।",
+   "emotion": "sad",
+   "sound": "cry",
+   "clip": "db75aa4dbc288b17ab6bcd54c774d2d0"
+  },
+  {
+   "role": "saving",
+   "text": "तो अब सुनो। ₹7,000 महीने का पक्का नियम, और साल में ₹36,000 बच जाएगा।",
+   "emotion": "happy",
+   "sound": "laugh",
+   "clip": "329331ad9f94a1ac2ce7a2dd8b4103eb"
+  },
+  {
+   "role": "narrator",
+   "text": "सब चुप। पर सवाल यही है... क्या कोई अगले महीने का वादा करेगा?",
+   "emotion": "whisper",
+   "sound": "none",
+   "clip": "c85bf8612f7cdc703a872f937545d7a0"
+  }
+ ],
+ "summary": {
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "days": 30,
+  "income": 6200000,
+  "saved": 100000,
+  "spent": 4985200,
+  "categories": [
+   {
+    "id": "bills",
+    "label": "Rent and bills",
+    "total": 1793000,
+    "count": 2,
+    "perMonth": 1793000,
+    "top": "House Rent",
+    "topTotal": 1650000,
+    "topCount": 1
+   },
+   {
+    "id": "food",
+    "label": "Food delivery and eating out",
+    "total": 1000000,
+    "count": 13,
+    "perMonth": 1000000,
+    "top": "Swiggy",
+    "topTotal": 587200,
+    "topCount": 8
+   },
+   {
+    "id": "emi",
+    "label": "EMI and loans",
+    "total": 745000,
+    "count": 1,
+    "perMonth": 745000,
+    "top": "Personal Loan EMI",
+    "topTotal": 745000,
+    "topCount": 1
+   },
+   {
+    "id": "shopping",
+    "label": "Shopping",
+    "total": 578800,
+    "count": 2,
+    "perMonth": 578800,
+    "top": "Myntra Designs",
+    "topTotal": 329900,
+    "topCount": 1
+   },
+   {
+    "id": "groceries",
+    "label": "Groceries",
+    "total": 259900,
+    "count": 2,
+    "perMonth": 259900,
+    "top": "Bigbasket",
+    "topTotal": 186500,
+    "topCount": 1
+   },
+   {
+    "id": "subs",
+    "label": "Subscriptions",
+    "total": 226700,
+    "count": 3,
+    "perMonth": 226700,
+    "top": "GYM Membership Autopay",
+    "topTotal": 149900,
+    "topCount": 1
+   },
+   {
+    "id": "people",
+    "label": "Friends and family",
+    "total": 200000,
+    "count": 1,
+    "perMonth": 200000,
+    "top": "Rohan Verma",
+    "topTotal": 200000,
+    "topCount": 1
+   },
+   {
+    "id": "travel",
+    "label": "Travel and fuel",
+    "total": 181800,
+    "count": 2,
+    "perMonth": 181800,
+    "top": "Indian OIL Petrol Pump",
+    "topTotal": 150000,
+    "topCount": 1
+   },
+   {
+    "id": "saving",
+    "label": "Savings and investments",
+    "total": 100000,
+    "count": 1,
+    "perMonth": 100000,
+    "top": "SIP Mutual Fund",
+    "topTotal": 100000,
+    "topCount": 1
+   }
+  ],
+  "idea": {
+   "category": "food",
+   "label": "Food delivery and eating out",
+   "limit": 700000,
+   "monthly": 300000,
+   "yearly": 3600000
+  }
+ },
+ "verdict": null,
+ "id": "sample-1"
+}

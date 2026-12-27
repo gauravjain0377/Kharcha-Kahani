@@ -102,6 +102,7 @@ const routes = [
     if (!summary.categories.some(c => c.id !== 'saving')) throw fail(400, 'There is no spending to dramatise in that list.');
     const promise = body.promise && { category: String(body.promise.category), limit: Math.round(Number(body.promise.limit)) };
     const verdict = checkPromise(promise, summary);
+    if (verdict?.kept && summary.idea?.category === verdict.category) summary.idea = null; // They already did it.
     const written = await writeEpisode({ summary, verdict, language });
     return view(await putEpisode({ id: newId(), ...written, summary, verdict }));
   }],
