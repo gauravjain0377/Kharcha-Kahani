@@ -1,6 +1,6 @@
 import { portrait } from './portraits.js';
 import { trackOf, mouthAt, lips } from './lips.js';
-import { actor, stage } from './actors.js';
+import { film, isFilmed, still } from './films.js';
 const $ = id => document.getElementById(id);
 const money = paise => '₹' + Math.round(paise / 100).toLocaleString('en-IN');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,7 +27,7 @@ const clip = n => {
   if (!clips.has(key)) clips.set(key, api(`/api/voice/${key}`).then(r => r.blob()).then(b => URL.createObjectURL(b)).catch(e => { clips.delete(key); throw e; }));
   return clips.get(key);
 };
-const prefetch = n => { for (let i = n; i < n + 4; i++) { clip(i)?.catch(() => {}); if (episode?.lines[i]) actor(episode.lines[i].role); } };
+const prefetch = n => { for (let i = n; i < n + 4 && episode?.lines[i]; i++) isFilmed(episode.id, i) ? film(episode.id, i) : clip(i).catch(() => {}); };
 
 // The sting that follows every revelation: a drum hit under a tense chord.
 function sting() {
@@ -44,15 +44,13 @@ function sting() {
   }
   return 1050;
 }
-// Puts someone on screen: the photographed actor when there is one, otherwise the drawn face.
-let frame, draw = null, asked = 0;
-async function face(role, emotion) {
-  const mine = ++asked, who = await actor(role), box = $('portrait'); if (mine !== asked) return; // someone else was called since
-  box.classList.toggle('photo', !!who);
-  if (!who) { draw = null; box.innerHTML = portrait(role, emotion); return; }
-  const canvas = document.createElement('canvas'); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `${role}, ${emotion}`); canvas.className = emotion;
-  draw = stage(canvas, who, emotion); draw(); box.replaceChildren(canvas);
-}
+// Puts someone on screen as a drawn face.
+let frame;
+function face(role, emotion) { reel(null); $('portrait').innerHTML = portrait(role, emotion); }
+// Two players take turns, so the next film is already showing its first picture when it is cut in.
+const reels = [$('reelA'), $('reelB')]; let front = 0;
+function reel(v) { for (const x of reels) { x.classList.toggle('on', x === v); if (x !== v) x.pause(); } $('screen').classList.toggle('filmed', !!v); }
+const ready = (v, url) => new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('That film would not play.')); v.src = url; v.load(); });
 // Moves the mouth with the clip that is playing. No track means the clip could not be read, so the mouth stays still.
 function talk(track, emotion) {
   cancelAnimationFrame(frame); if (!track) return;
@@ -60,16 +58,16 @@ function talk(track, emotion) {
   $('screen').classList.add('talking');
   (function next() {
     const m = mouthAt(track, audio.currentTime);
-    if (draw) draw(m);
-    else { const d = lips(m, emotion); for (const p of shapes) p?.setAttribute('d', d); if (!calm.matches) box.style.setProperty('--nod', m.open.toFixed(2)); }
+    const d = lips(m, emotion); for (const p of shapes) p?.setAttribute('d', d);
+    if (!calm.matches) box.style.setProperty('--nod', m.open.toFixed(2));
     frame = requestAnimationFrame(next);
   })();
 }
-function hush() { cancelAnimationFrame(frame); draw?.(); $('screen').classList.remove('talking'); $('portrait').style.removeProperty('--nod'); }
+function hush() { cancelAnimationFrame(frame); $('screen').classList.remove('talking'); $('portrait').style.removeProperty('--nod'); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-async function show(n) {
-  const l = episode.lines[n]; await face(l.role, l.emotion);
+function show(n, v) {
+  const l = episode.lines[n]; v ? reel(v) : face(l.role, l.emotion);
   $('titlecard').hidden = true; $('lower').hidden = false;
   $('who').textContent = episode.cast[l.role].name;
   $('whoEn').textContent = l.role === 'narrator' ? 'Narrator' : config.categories[l.role];
@@ -82,13 +80,19 @@ function setPlaying(on) { playing = on; $('toggle').textContent = on ? 'Pause' :
 
 async function play(from = 0) {
   const me = ++run; sound ??= new AudioContext(); sound.resume();
+  for (const v of reels) if (!v.src) v.load(); // phones only let a player speak later if it was touched by this tap
   setPlaying(true); say('tvNote', 'The cast is getting ready…');
   try {
     for (let n = from; n < episode.lines.length; n++) {
       prefetch(n);
+      const l = episode.lines[n], reelUrl = await film(episode.id, n); if (me !== run) return;
+      if (reelUrl) {
+        const v = reels[front = 1 - front]; await ready(v, reelUrl); if (me !== run) return;
+        const over = new Promise((ok, no) => { v.onended = ok; v.onerror = () => no(new Error('That film would not play.')); });
+        await v.play(); if (me !== run) return v.pause(); line = n; show(n, v); say('tvNote', CREDIT); await over; if (me !== run) return; continue;
+      }
       const url = await clip(n), track = await trackOf(url).catch(() => null); if (me !== run) return;
-      line = n; await show(n); if (me !== run) return; say('tvNote', CREDIT);
-      const l = episode.lines[n];
+      line = n; show(n); say('tvNote', CREDIT);
       if (l.emotion === 'shout' || (l.emotion === 'angry' && n)) { if (!calm.matches) $('screen').classList.add('zoom'); await wait(sting() * .72); if (me !== run) return; }
       if (l.emotion === 'whisper') $('screen').classList.add('hush');
       audio.src = url; await audio.play(); if (me !== run) return audio.pause(); talk(track, l.emotion);
@@ -98,11 +102,12 @@ async function play(from = 0) {
     line = -1; setPlaying(false); card('Play again'); $('truth').hidden || $('truth').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
   } catch (e) { if (me === run) { setPlaying(false); say('tvNote', e.message, true); } }
 }
-function pause() { run++; audio.pause(); setPlaying(false); }
+function pause() { run++; audio.pause(); for (const v of reels) v.pause(); setPlaying(false); }
 function card(label = 'Play episode') {
   $('titlecard').hidden = false; $('lower').hidden = true; $('sub').textContent = '';
   $('epTitle').textContent = episode.title; $('epTitle').lang = episode.language; $('bigPlay').textContent = label;
-  const lead = episode.lines.find(l => l.emotion === 'fear') || episode.lines[1]; face(lead.role, lead.emotion);
+  const at = Math.max(1, episode.lines.findIndex(l => l.emotion === 'fear')), lead = episode.lines[at]; face(lead.role, lead.emotion);
+  if (isFilmed(episode.id, at)) { const i = new Image(); i.alt = ''; i.className = 'still'; i.src = still(episode.id, at); $('portrait').replaceChildren(i); $('screen').classList.add('filmed'); }
   $('screen').classList.remove('zoom', 'hush'); hush();
 }
 function load(e, label) {
