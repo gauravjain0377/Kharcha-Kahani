@@ -15,7 +15,7 @@ Expense apps show charts, and charts are easy to close. A family drama about you
 1. Press **Play episode** to watch the sample November episode, then **December** to see what happens when the promise is kept.
 2. Press **Try with a made-up statement** to create a new episode, or upload your own PDF, photo or CSV.
 3. Change **Language** to hear the same episode in any of 11 languages.
-4. Speak a promise. It is remembered on your device for your next statement.
+4. Speak a promise. Bachat Bahu answers it on film in Hindi, and it is remembered on your device for your next statement.
 
 ## What each Sarvam product does
 
@@ -30,6 +30,11 @@ Expense apps show charts, and charts are easy to close. A family drama about you
 | **Saaras** | Hears the spoken promise |
 
 Languages: Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia and English.
+
+## Two ways to watch
+
+- **The sample episodes are filmed.** All 22 lines are acted on video by an invented family. The voices are Sarvam's. The pictures were made with AI video tools on Higgsfield, then the lips were matched to each voice clip and the timing of every clip was measured and corrected.
+- **Your own episode is drawn.** It is written, voiced and played live, so its cast is animated in the browser. The mouths follow the sound of each clip as it plays ([public/lips.js](public/lips.js)). Dubbed episodes work the same way.
 
 ## How the numbers stay right
 
@@ -65,6 +70,7 @@ To put it online, use any host that runs Node. [render.yaml](render.yaml) has th
 ## Limits
 
 - Statements up to 20 pages and 400 payments. A clear PDF or the bank's CSV works better than a photo.
+- Only the two Hindi sample episodes are filmed. Changing their language switches to the drawn cast.
 - The statement in `samples/` is fictional. The two sample scripts were written by the app and chosen by hand.
 - Visitors to one server share a daily voice limit. The sample episodes always play.
-- Every voice is AI-generated. This is not financial advice.
+- Every voice, face and film is AI-generated, and nobody in them is a real person. This is not financial advice.

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { mouthTrack, mouthAt, lips, FPS } from '../public/lips.js';
 
 const rate = 16000, tone = (hz, seconds, gain = .5) => Float32Array.from({ length: rate * seconds }, (_, i) => gain * Math.sin(2 * Math.PI * hz * i / rate));
@@ -24,13 +25,14 @@ test('the mouth is shut before and after the clip, and always draws a valid shap
   for (const e of ['shout', 'whisper', 'sad', undefined]) assert.doesNotMatch(lips({ open: 1, wide: 1 }, e), /NaN|undefined/);
 });
 
-test('photographed mouths step from shut to wide open without a gap', async () => {
-  globalThis.fetch = async () => ({ ok: true, json: async () => ({}) });
-  const { shapeFor, actor } = await import('../public/actors.js');
-  assert.deepEqual(shapeFor(0, false), { from: -1, to: 0, mix: 0 });
-  for (const round of [true, false]) {
-    assert.equal(shapeFor(5, round).to, 4); assert.equal(shapeFor(5, round).mix, 1);
-    for (let o = 0; o <= 1; o += .01) { const s = shapeFor(o, round); assert.ok(s.mix >= 0 && s.mix <= 1); }
+test('every filmed line belongs to a line of its episode, and unknown ones fall back to the drawn cast', async () => {
+  const dir = new URL('../public/films/', import.meta.url), list = JSON.parse(readFileSync(new URL('films.json', dir)));
+  globalThis.fetch = async () => ({ ok: true, json: async () => list, blob: async () => new Blob(['x']) });
+  const { name, isFilmed, film } = await import('../public/films.js');
+  for (const [id, lines] of Object.entries(list)) {
+    if (id !== 'reply') assert.equal(lines.length, JSON.parse(readFileSync(new URL(`../demo/${id}.json`, import.meta.url))).lines.length);
+    for (const n of lines) assert.ok(existsSync(new URL(`${name(id, n)}.mp4`, dir)), name(id, n));
   }
-  assert.equal(await actor('constructor'), null);
+  assert.ok(isFilmed('sample-1', 0)); assert.ok(!isFilmed('sample-1', 99)); assert.ok(!isFilmed('constructor', 0));
+  assert.equal(await film('someone-elses-episode', 0), null); assert.match(await film('sample-1', 0), /^blob:/);
 });

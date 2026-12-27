@@ -107,7 +107,7 @@ function card(label = 'Play episode') {
   $('titlecard').hidden = false; $('lower').hidden = true; $('sub').textContent = '';
   $('epTitle').textContent = episode.title; $('epTitle').lang = episode.language; $('bigPlay').textContent = label;
   const at = Math.max(1, episode.lines.findIndex(l => l.emotion === 'fear')), lead = episode.lines[at]; face(lead.role, lead.emotion);
-  if (isFilmed(episode.id, at)) { const i = new Image(); i.alt = ''; i.className = 'still'; i.src = still(episode.id, at); $('portrait').replaceChildren(i); $('screen').classList.add('filmed'); }
+  if (isFilmed(episode.id, 0)) { const i = new Image(); i.alt = ''; i.className = 'still'; i.src = still(episode.id); $('portrait').replaceChildren(i); $('screen').classList.add('filmed'); }
   $('screen').classList.remove('zoom', 'hush'); hush();
 }
 function load(e, label) {
@@ -200,6 +200,12 @@ function after(e, sample) {
   $('prCat').replaceChildren(...s.categories.filter(c => c.id !== 'saving').map(c => new Option(c.label, c.id)));
   $('confirm').hidden = true; say('prStatus'); $('truth').hidden = $('promise').hidden = false;
 }
+// Bachat Bahu answers a saved promise on film. The written confirmation is there either way.
+async function reply() {
+  const url = await film('reply', 0); if (!url) return;
+  pause(); $('reply').hidden = false; $('replyFilm').src = url; $('replyFilm').play().catch(() => {});
+  $('reply').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
+}
 async function heard(work) {
   say('prStatus', 'Listening back…');
   try {
@@ -230,6 +236,7 @@ $('typed').onsubmit = e => { e.preventDefault(); const text = $('typedText').val
 $('confirm').onsubmit = e => {
   e.preventDefault(); const v = { category: $('prCat').value, limit: Math.round(Number($('prLimit').value) * 100), after: sampleShown ? '' : original.summary.to };
   const kept = vow.set(v); $('confirm').hidden = true; showVow();
+  if (kept && episode.language === 'hi-IN') reply();
   say('prStatus', kept ? `Promise saved on this device: ${config.categories[v.category]} under ${money(v.limit)} a month. Come back with your next statement.` : 'Your browser would not save the promise. Private windows often block this.', !kept);
 };
 

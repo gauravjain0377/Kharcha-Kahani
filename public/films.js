@@ -4,8 +4,8 @@ const list = await fetch('films/films.json').then(r => r.ok ? r.json() : {}).cat
 const loaded = new Map();
 
 export const name = (id, n) => `${id}-${String(n).padStart(2, '0')}`;
-export const isFilmed = (id, n) => !!list[id]?.includes(n);
-export const still = (id, n) => `films/${name(id, n)}.webp`;
+export const isFilmed = (id, n) => Object.hasOwn(list, id) && list[id].includes(n);
+export const still = id => `films/${id}.webp`; // the picture behind the title
 // Gives a ready-to-play address, or null when the line has no film or it cannot be loaded.
 export function film(id, n) {
   if (!isFilmed(id, n)) return Promise.resolve(null);

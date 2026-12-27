@@ -147,7 +147,7 @@ async function file(res, base, name, head) {
   const full = normalize(join(base, name));
   if (!full.startsWith(normalize(base) + sep) && full !== normalize(base)) throw fail(404, 'Not found.');
   let data; try { data = await readFile(full); } catch { throw fail(404, 'Not found.'); }
-  res.writeHead(200, { 'content-type': TYPES[extname(full)] || 'application/octet-stream', 'cache-control': 'no-cache' });
+  res.writeHead(200, { 'content-type': TYPES[extname(full)] || 'application/octet-stream', 'cache-control': /^\.(mp4|webp)$/.test(extname(full)) ? 'public, max-age=86400' : 'no-cache' });
   res.end(head ? undefined : data);
 }
 
