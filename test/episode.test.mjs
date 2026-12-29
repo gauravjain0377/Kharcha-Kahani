@@ -38,5 +38,11 @@ test('a plain-text script is read back, even with names in place of role codes',
   assert.equal(s.lines[0].text, 'It was not me!'); assert.equal(s.lines[1].emotion, 'angry');
   assert.deepEqual(s.lines[2], { role: 'narrator', emotion: 'whisper', sound: 'none', text: 'Next month?' });
 });
+test('an episode without a title, or a line of dots, is refused', () => {
+  assert.deepEqual(problemsWith({ ...script('{{food_total}}'), title: '' }, facts, roles), ['The episode needs a title.']);
+  assert.equal(problemsWith(script('...'), facts, roles).length, 9);
+  assert.deepEqual(problemsWith({ ...script('ये तो मैं ही हूँ'), title: 'काली रात' }, facts, roles), []);
+  assert.equal(parseScript('शीर्षक | काला सच\nLINE | food | sad | none | Hai!').title, 'काला सच');
+});
 test('"rupees" is not said twice', () => assert.equal(fill('मेरा हिस्सा {{x}} रुपये है', { x: { value: '₹7,450' } }), 'मेरा हिस्सा ₹7,450 है'));
 test('a character may not describe itself', () => assert.equal(problemsWith(script('चटोरी ननद कांपती है'), facts, roles).length, 9));

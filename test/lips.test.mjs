@@ -30,7 +30,7 @@ test('every filmed line belongs to a line of its episode, and unknown ones fall 
   globalThis.fetch = async () => ({ ok: true, json: async () => list, blob: async () => new Blob(['x']) });
   const { name, isFilmed, film } = await import('../public/films.js');
   for (const [id, lines] of Object.entries(list)) {
-    if (id !== 'reply') assert.equal(lines.length, JSON.parse(readFileSync(new URL(`../demo/${id}.json`, import.meta.url))).lines.length);
+    if (id.startsWith('sample')) assert.equal(lines.length, JSON.parse(readFileSync(new URL(`../demo/${id}.json`, import.meta.url))).lines.length);
     for (const n of lines) assert.ok(existsSync(new URL(`${name(id, n)}.mp4`, dir)), name(id, n));
   }
   assert.ok(isFilmed('sample-1', 0)); assert.ok(!isFilmed('sample-1', 99)); assert.ok(!isFilmed('constructor', 0));

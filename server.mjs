@@ -5,6 +5,7 @@ import { CATEGORIES, ROLES } from './lib/cast.mjs';
 import { LANGUAGES } from './lib/languages.mjs';
 import * as sarvam from './lib/sarvam.mjs';
 import { amountIn, checkPromise, cleanTransactions, parseCsv, summarise, withIdea } from './lib/ledger.mjs';
+import { holdCourt, whatFor } from './lib/court.mjs';
 import { dubEpisode, performance, plainFacts, readPromise, sortTransactions, writeEpisode } from './lib/episode.mjs';
 import { audioKey, getAudio, getEpisode, newId, path, putAudio, putEpisode } from './lib/store.mjs';
 import { allow, inTurn, spendCharacters } from './lib/limits.mjs';
@@ -60,6 +61,15 @@ async function clip(episode, n) {
     return buf;
   }).finally(() => making.delete(key)));
   return making.get(key);
+}
+
+// What a visitor said out loud, or typed.
+async function heardFrom(req, url) {
+  const type = String(req.headers['content-type'] || '');
+  const body = type.startsWith('audio/') ? { text: await sarvam.listen(await bodyOf(req, 4_000_000), type, languageOf(url.searchParams.get('language'))) } : await jsonOf(req, 4000);
+  const heard = String(body?.text || '').trim().slice(0, 400);
+  if (!heard) throw fail(422, 'Nothing was heard. Try again a little closer to the mic, or type it.');
+  return { ...body, heard };
 }
 
 const view = e => ({ ...e, cast: Object.fromEntries(Object.keys(e.names).map(r => [r, { name: e.names[r], title: ROLES[r].title }])) });
@@ -131,15 +141,24 @@ const routes = [
 
   ['POST', /^\/api\/promise$/, async (req, _, url) => {
     guard(req, 'promise', 40);
-    const type = String(req.headers['content-type'] || '');
     const options = (url.searchParams.get('options') || '').split(',').filter(c => Object.hasOwn(CATEGORIES, c) && c !== 'saving');
     if (!options.length) options.push('food', 'shopping', 'subs', 'travel');
-    let heard;
-    if (type.startsWith('audio/')) heard = await sarvam.listen(await bodyOf(req, 4_000_000), type, languageOf(url.searchParams.get('language')));
-    else heard = String((await jsonOf(req, 4000)).text || '');
-    heard = heard.trim().slice(0, 400);
-    if (!heard) throw fail(422, 'Nothing was heard. Try again a little closer to the mic, or type it.');
+    const { heard } = await heardFrom(req, url);
     return { heard, limit: amountIn(heard), ...(options.length === 1 ? { category: options[0], sure: 1 } : await readPromise(heard, options)) };
+  }],
+
+  // Ghar Ki Adalat. The promise and what has been spent from it live in the visitor's browser and come with the question.
+  ['POST', /^\/api\/court$/, async (req, _, url) => {
+    guard(req, 'court', 40);
+    const q = url.searchParams, language = languageOf(q.get('language'));
+    const promise = { category: q.get('category'), limit: Math.round(Number(q.get('limit'))) }, used = Math.max(0, Math.round(Number(q.get('used')) || 0));
+    if (!Object.hasOwn(CATEGORIES, promise.category) || !(promise.limit > 0 && promise.limit < 1e12)) throw fail(400, 'Make a promise first, so the family knows your limit.');
+    const { heard, price: typed, category: picked } = await heardFrom(req, url);
+    const price = Number(typed) > 0 && Number(typed) < 1e12 ? Math.round(Number(typed)) : amountIn(heard);
+    const category = Object.hasOwn(CATEGORIES, picked) && picked !== 'saving' ? picked : await whatFor(heard);
+    if (!price) return { heard, category, price: 0 };
+    const scene = await holdCourt({ heard, price, category, promise, used, language });
+    return { ...view(await putEpisode({ id: newId(), ...scene })), heard };
   }],
 ];
 

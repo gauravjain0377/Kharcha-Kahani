@@ -20,7 +20,7 @@
   <section class="show" aria-label="Television">
     <div class="intro">
       <h1>Your bank statement, now a TV serial.</h1>
-      <p>Food Delivery is hiding something. EMI is furious. Savings stands in the corner, ignored. Watch the drama, then promise to change the ending.</p>
+      <p>Food Delivery is hiding something. EMI is furious. Savings stands in the corner, ignored. Watch the drama, then promise to change the ending. Before you spend again, ask the family.</p>
     </div>
 
     <div class="tv">
@@ -32,7 +32,7 @@
           <button class="play" id="bigPlay" type="button">Play episode</button>
         </div>
         <div class="lower" id="lower" hidden><b id="who"></b><span id="whoEn"></span></div>
-        <p class="sub" id="sub" aria-live="polite"></p>
+        <div class="subs" id="subs"><p class="sub" id="sub" aria-live="polite"></p><p class="sub en" id="subEn" lang="en" hidden></p></div>
       </div>
       <div class="controls">
         <button id="toggle" type="button">Play</button>
@@ -45,6 +45,7 @@
     <div class="samples" id="samples" hidden>
       <button type="button" data-ep="sample-1" aria-pressed="true">November: the secret</button>
       <button type="button" data-ep="sample-2" aria-pressed="false">December: was the promise kept?</button>
+      <a href="#court">Ask the family court</a>
     </div>
   </section>
 
@@ -90,6 +91,32 @@
       <button class="main">I promise</button>
     </form>
     <figure class="reply" id="reply" hidden><video id="replyFilm" playsinline controls></video><figcaption lang="hi">बचत बहू: वादा पक्का! अब अगले महीने का हिसाब बताएगा कि आपने निभाया या नहीं।</figcaption></figure>
+  </section>
+
+  <section class="card" id="court" hidden aria-labelledby="coH">
+    <h2 id="coH" tabindex="-1">Ghar Ki Adalat <span lang="hi">घर की अदालत</span></h2>
+    <p>Before you buy something, ask the family. They argue about it on the television, and the verdict depends only on what is left of your promise.</p>
+    <div class="left">
+      <p id="coLeft"></p>
+      <div class="t" aria-hidden="true"><i id="coBar"></i></div>
+      <p class="soft" id="coNote"></p>
+    </div>
+    <div class="row">
+      <button type="button" class="main" id="coMic">Ask out loud</button>
+      <form id="coTyped"><label class="field">Or type it <input id="coText" autocomplete="off" maxlength="200" placeholder="₹600 की बिरयानी मँगा लूँ?"></label><button class="quiet">Ask</button></form>
+    </div>
+    <p class="tries" id="coTries">Try one: <button type="button" class="quiet" lang="hi">₹600 की बिरयानी मँगा लूँ?</button> <button type="button" class="quiet" lang="hi">₹9,000 की पार्टी रेस्टोरेंट में दे दूँ?</button></p>
+    <p class="status" id="coStatus" role="status"></p>
+    <form id="coFix" hidden>
+      <label class="field">Price, ₹ <input id="coPrice" type="number" min="1" max="10000000" step="1" required></label>
+      <label class="field">Kind of spending <select id="coCat"></select></label>
+      <button class="main">Ask the family</button>
+    </form>
+    <div class="verdict" id="verdict" hidden>
+      <p class="stamp" id="coStamp"></p>
+      <p id="coWhy"></p>
+      <div class="row"><button type="button" class="main" id="coBuy">I bought it</button><button type="button" class="main" id="coSkip">I will skip it</button><button type="button" class="quiet" id="coWrong">Price or kind is wrong</button><button type="button" class="quiet" id="coBack">Back to the episode</button></div>
+    </div>
   </section>
 </main>
 
